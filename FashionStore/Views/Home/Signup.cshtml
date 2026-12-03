@@ -1,0 +1,56 @@
+﻿@{
+ViewData["Title"] = "Sign Up";
+ViewData["ActivePage"] = "SignUp";
+}
+
+<main class="form-page">
+    <form id="signup-form" method="post" asp-controller="Home" asp-action="Signup" class="pretty-form glass-card">
+        <p class="eyebrow">Customer Area</p>
+        <h1>Creat Account</h1>
+
+    <label for="signup-name">Full Name</label>
+    <input type="text"
+           id="signup-name"
+           name="FullName"
+           placeholder="Enter your full name"
+           required>
+
+    <label for="signup-email">Email Address</label>
+    <input type="email"
+           id="signup-email"
+           name="Email"
+           placeholder="Enter your email"
+           required>
+
+    <label for="signup-password">Password</label>
+    <input type="password"
+           id="signup-password"
+           name="Password"
+           placeholder="Create a password"
+           required
+           minlength="8">
+
+    <label for="confirm-password">Confirm Password</label>
+    <input type="password"
+           id="confirm-password"
+           name="ConfirmPassword"
+           placeholder="Confirm your password"
+           required
+           minlength="8">
+
+    <button type="submit" class="primary-btn full-btn">Sign Up</button>
+
+    <p class="switch-form-text" style="margin-top: 15px; text-align: center;">
+        Already have an account? <a asp-controller="Home" asp-action="Login">Login here</a>
+    </p>
+
+    @if (ViewBag.SignUpMessage != null)
+    {
+        <p class="status-message">@ViewBag.SignUpMessage</p>
+    }
+    else
+    {
+        <p id="signup-message" class="status-message"></p>
+    }
+</form>
+    </main>

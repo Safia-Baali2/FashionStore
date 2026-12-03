@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Login";
+    ViewData["ActivePage"] = "Login";
+}
+
+<main class="form-page">
+    <form id="login-form" method="post" asp-controller="Home" asp-action="Login" class="pretty-form glass-card">
+        <p class="eyebrow">Customer Area</p>
+        <h1>Login</h1>
+
+        <label for="login-email">Email Address</label>
+        <input type="email"
+               id="login-email"
+               name="Email"
+               placeholder="Enter your email"
+               required>
+
+        <label for="login-password">Password</label>
+        <input type="password"
+               id="login-password"
+               name="Password"
+               placeholder="Enter your password"
+               required
+               minlength="8">
+
+        <button type="submit" class="primary-btn full-btn">Login</button>
+        <button type="button" id="logout-btn" class="secondary-btn full-btn">Logout</button>
+
+        @if (ViewBag.LoginMessage != null)
+        {
+            <p class="status-message">@ViewBag.LoginMessage</p>
+        }
+        else
+        {
+            <p id="login-message" class="status-message"></p>
+        }
+
+        <p class="switch-form-text" style="margin-top: 15px; text-align: center;">
+            Don't have an account? <a asp-controller="Home" asp-action="SignUp">Sign up here</a>
+        </p>
+    </form>
+</main>

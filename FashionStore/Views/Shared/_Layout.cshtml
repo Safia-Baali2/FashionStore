@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Fashion Design</title>
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header>
+
+        <article class="logo-container">
+            <a asp-controller="Home" asp-action="Index">
+                <img src="~/FD-Logo.png" alt="FD Logo" class="logo" />
+            </a>
+            <span class="brand-name">Fashion Design</span>
+        </article>
+        <nav>
+            <ul class="nav-links">
+                <li>
+                    <a asp-controller="Home" asp-action="Index"
+                       class="@(ViewData["ActivePage"]?.ToString() == "Home" ? "active" : "")">Home</a>
+                </li>
+                <li>
+                    <a href="collection.html"
+                       class="@(ViewData["ActivePage"]?.ToString() == "Collections" ? "active" : "")">Collections</a>
+                </li>
+                <li>
+                    <a asp-controller="Home" asp-action="AboutUs"
+                       class="@(ViewData["ActivePage"]?.ToString() == "AboutUs" ? "active" : "")">About Us</a>
+                </li>
+                <li>
+                    <a asp-controller="Home" asp-action="Login"
+                       class="@(ViewData["ActivePage"]?.ToString() == "Login" ? "active" : "")">Login</a>
+                </li>
+                <li>
+                    <a asp-controller="Home" asp-action="SignUp"
+                       class="@(ViewData["ActivePage"]?.ToString() == "SignUp" ? "active" : "")">Sign Up</a>
+                </li>
+                <li>
+                    <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Index">User Account</a>
+                </li>
+
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Placeholder -->
+    @RenderBody()
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Fashion Design. All rights reserved.</p>
+        <a asp-controller="Home" asp-action="AboutUs" class="about-img-link footer-about-link">
+            <img src="~/AboutUsPage.png" alt="Go to About Us Page" class="footer-about-img" />
+        </a>
+    </footer>
+
+    <script src="~/js/script.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
